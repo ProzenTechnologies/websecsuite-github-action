@@ -1,0 +1,29 @@
+name: Web Security Suite scan
+description: Scan a website, fail the job below a score, and write SARIF or JUnit files for later steps.
+branding: { icon: shield, color: blue }
+inputs:
+  url: { description: Website to scan (https://...), required: true }
+  api-key: { description: 'WSS API key. Store it as a secret.', required: true }
+  api-url: { description: Address of your WSS installation, required: true }
+  level: { description: 'quick, full or custom', default: quick }
+  frameworks: { description: 'Comma-separated framework ids for level custom (owasp-top-10, owasp-api-top-10)', default: '' }
+  project-id: { description: Project to file the scan under, default: '' }
+  repo-path: { description: 'Directory of the checked-out repository to analyse together with the site (check it out first). Source files are uploaded; same allowance and credits as any scan, more credits for each language found.', default: '' }
+  fail-under: { description: Fail the job if the score is lower than this (0-100), default: '' }
+  fail-on: { description: 'Fail the job if an issue of this severity or worse exists: critical, high, medium, low, none', default: none }
+  min-coverage: { description: 'Fail the job if less than this share (0-100) of the pages found was scanned; 100 also fails a scan that left any area unchecked', default: '' }
+  scan-rest: { description: 'When a plan page limit left pages unscanned, run up to this many more scans of them (0-10; Pro and above, each counts against your quota)', default: '0' }
+  sarif-file: { description: 'Write SARIF 2.1.0 here (upload it with github/codeql-action/upload-sarif)', default: '' }
+  sarif-target: { description: 'Repository file to associate web findings with in Code Scanning (default: index.html)', default: '' }
+  junit-file: { description: Write JUnit XML here, default: '' }
+  timeout: { description: Seconds to wait for the scan, default: '900' }
+outputs:
+  scan-id: { description: The scan id }
+  score: { description: Overall score, 0-100 }
+  passed: { description: 'true or false' }
+  report-url: { description: Link to the full report }
+  coverage: { description: 'complete, sampled or partial: how much of the site the scan covered' }
+  pages-remaining: { description: Pages found but not scanned }
+runs:
+  using: node24
+  main: dist/index.mjs
