@@ -95,6 +95,7 @@ Run scans with no custom GitHub Action installation required:
 | `fail-on` | Fail the job if issues at or above this severity exist: `critical`, `high`, `medium`, `low`, `none` | No | `none` |
 | `min-coverage` | Fail the job if less than this share (`0`–`100`) of the pages found was scanned. `100` also fails a scan that left any area unchecked | No | `""` |
 | `scan-rest` | When a plan's page limit left pages unscanned, run up to this many more scans of them (`0`–`10`). Pro and above; each counts against your quota | No | `0` |
+| `on-pages-left` | What to do when pages are still left after the scan and any follow-ups: `ignore`, `warn` or `fail` | No | `warn` |
 | `sarif-file` | File path to write SARIF 2.1.0 output (for `upload-sarif@v3`) | No | `""` |
 | `sarif-target` | Target repository file to anchor web findings to in Code Scanning | No | `index.html` |
 | `junit-file` | File path to write JUnit XML results for CI test reporters | No | `""` |
@@ -110,6 +111,9 @@ Run scans with no custom GitHub Action installation required:
 | `score` | Overall security score (`0`–`100`) |
 | `coverage` | `complete`, `sampled` or `partial`: how much of the site the scan covered (of the last scan when `scan-rest` ran) |
 | `pages-remaining` | Pages found but not scanned |
+| `pages-left` | Pages still left after the scan and any follow-ups |
+| `units` | Scans used against your plan, follow-ups included |
+| `session-id` | The scan session, to continue it later |
 | `passed` | Boolean (`true` or `false`) indicating if quality gates passed |
 | `report-url` | Web link to the interactive HTML report in the WSS dashboard |
 
