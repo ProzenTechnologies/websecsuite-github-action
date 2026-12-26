@@ -42,7 +42,7 @@ jobs:
 ```
 
 ### Analysing the repository too
-Set `repo-path` to the checked-out folder to analyse its source in the same scan. The files are uploaded to your WSS workspace (dependency, build and tool folders, binaries and very large files are left out and logged; at most 3,000 files and about 7.5 MB, and hitting a limit makes the scan partial). The scan is metered like any other: one unit of the monthly allowance, with more credits reserved for each SAST language found. There is no free or offline repository scan, and the API key's plan must include API access.
+Set `repo-path` to the checked-out folder to analyse its source in the same scan. The files are uploaded to your WSS workspace (dependency, build and tool folders, binaries and very large files are left out and logged; at most 3,000 files and about 7.5 MB, and hitting a limit makes the scan partial). The scan is metered like any other: one unit of the monthly allowance, whatever languages are found. There is no free or offline repository scan, and the API key's plan must include API access.
 
 ### Option 2: Extracted Action (no dependency on the public repository)
 From the Action zip (`/api/developer/packages/github-action` on your workspace's developer page), extracted into your repository:
@@ -90,7 +90,7 @@ Run scans with no custom GitHub Action installation required:
 | `level` | Scan level: `quick`, `full`, or `custom` | No | `quick` |
 | `frameworks` | Comma-separated list of framework IDs (owasp-top-10, owasp-api-top-10) (used when `level: custom`) | No | `""` |
 | `project-id` | Optional WSS project ID to associate scan results with | No | `""` |
-| `repo-path` | Directory of the checked-out repository to analyse together with the site (run `actions/checkout` first). Source files are uploaded and the scan uses the same allowance and credits as any other, with more credits for each language found. Needs a plan with API access. | No | `""` |
+| `repo-path` | Directory of the checked-out repository to analyse together with the site (run `actions/checkout` first). Source files are uploaded and the scan uses one unit of the allowance, like any other. Needs a plan with API access. | No | `""` |
 | `fail-under` | Fail the job if the score is lower than this threshold (`0`–`100`) | No | `""` |
 | `fail-on` | Fail the job if issues at or above this severity exist: `critical`, `high`, `medium`, `low`, `none` | No | `none` |
 | `min-coverage` | Fail the job if less than this share (`0`–`100`) of the pages found was scanned. `100` also fails a scan that left any area unchecked | No | `""` |
@@ -99,6 +99,8 @@ Run scans with no custom GitHub Action installation required:
 | `sarif-file` | File path to write SARIF 2.1.0 output (for `upload-sarif@v3`) | No | `""` |
 | `sarif-target` | Target repository file to anchor web findings to in Code Scanning | No | `index.html` |
 | `junit-file` | File path to write JUnit XML results for CI test reporters | No | `""` |
+| `codequality-file` | File path to write a GitLab Code Quality JSON report (an array of items with `check_name`, `fingerprint`, `severity` and `location`) | No | `""` |
+| `annotations` | Print each finding as a workflow annotation (`::error`, `::warning`, `::notice`) so it shows on the run; `true` or `false` | No | `true` |
 | `llm-json-file` | File path to write a compact, LLM-ready JSON report for your own AI coding agent | No | `""` |
 | `timeout` | Timeout in seconds to wait for scan completion | No | `900` |
 
