@@ -63,7 +63,7 @@ Run scans with no custom GitHub Action installation required:
         run: |
           npx @websecsuite/cli scan https://example.com \
             --api-url https://websecsuite.com \
-            --key "${{ secrets.WSS_API_KEY }}" \
+            --api-key "${{ secrets.WSS_API_KEY }}" \
             --fail-under 80 \
             --fail-on critical \
             --format sarif \
@@ -84,12 +84,21 @@ Run scans with no custom GitHub Action installation required:
 
 | Input | Description | Required | Default |
 | :--- | :--- | :--- | :--- |
-| `url` | Website URL to scan (must start with `https://` or `http://localhost`) | **Yes** | — |
+| `url` | Website URL to scan (a public address starting with `https://`) | **Yes** | — |
 | `api-key` | WSS API Key (store securely in GitHub Secrets as `WSS_API_KEY`) | **Yes** | — |
 | `api-url` | Base URL of your WSS backend (e.g. `https://websecsuite.com`) | **Yes** | — |
 | `level` | Scan level: `quick`, `full`, or `custom` | No | `quick` |
-| `frameworks` | Comma-separated list of framework IDs (owasp-top-10, owasp-api-top-10) (used when `level: custom`) | No | `""` |
+| `frameworks` | Comma-separated list of framework IDs (owasp-top-10, owasp-api-top-10, owasp-llm-top-10) (used when `level: custom`) | No | `""` |
 | `project-id` | Optional WSS project ID to associate scan results with | No | `""` |
+| `repo-ref` | Analyse a repository from a GitHub connection instead of uploading files: `<connection id>:<owner>/<repository>[@<branch, tag or commit>]`. Not together with `repo-path` | No | `""` |
+| `openapi` | File of the OpenAPI or Swagger description to test (JSON or YAML) | No | `""` |
+| `cloud-config` | File with a cloud configuration export to review (JSON). Needs `cloud-provider` | No | `""` |
+| `cloud-provider` | `aws`, `azure` or `gcp`: the provider of the `cloud-config` file | No | `""` |
+| `iam-config` | File with an IAM export to review (JSON with `principals`, `roles` and `bindings` lists) | No | `""` |
+| `iam-provider` | The provider named in the IAM export (default: the export's own `provider` field) | No | `""` |
+| `authenticated` | `true` scans signed in with the login saved for the project (the project needs one) | No | `false` |
+| `crawl-depth` | How many links deep to follow from the start page (1-10; your plan may lower it) | No | plan default |
+| `crawl-limit` | Most pages to scan (1-500; your plan may lower it) | No | plan default |
 | `repo-path` | Directory of the checked-out repository to analyse together with the site (run `actions/checkout` first). Source files are uploaded and the scan uses one unit of the allowance, like any other. Needs a plan with API access. | No | `""` |
 | `fail-under` | Fail the job if the score is lower than this threshold (`0`–`100`) | No | `""` |
 | `fail-on` | Fail the job if issues at or above this severity exist: `critical`, `high`, `medium`, `low`, `none` | No | `none` |
@@ -101,6 +110,7 @@ Run scans with no custom GitHub Action installation required:
 | `junit-file` | File path to write JUnit XML results for CI test reporters | No | `""` |
 | `codequality-file` | File path to write a GitLab Code Quality JSON report (an array of items with `check_name`, `fingerprint`, `severity` and `location`) | No | `""` |
 | `annotations` | Print each finding as a workflow annotation (`::error`, `::warning`, `::notice`) so it shows on the run; `true` or `false` | No | `true` |
+| `llm-json-detail` | `full` (default) or `compact`. `compact` keeps two examples and shorter code per finding and leaves out scanner details, for a smaller file | No | `full` |
 | `llm-json-file` | File path to write a compact, LLM-ready JSON report for your own AI coding agent | No | `""` |
 | `timeout` | Timeout in seconds to wait for scan completion | No | `900` |
 
